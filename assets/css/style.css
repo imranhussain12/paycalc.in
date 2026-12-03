@@ -729,3 +729,25 @@ figure.chart figcaption {
   .cl-figures { grid-template-columns: 1fr; gap: 8px; }
   .cl-class { text-align: left; }
 }
+
+/* ---- Transfer impact calculator ---- */
+.tc-check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400 !important; cursor: pointer; }
+.tc-check input { margin-top: 3px; flex: none; width: auto; }
+.tc-check span { font-size: 0.86rem; color: var(--text-2); line-height: 1.45; }
+.tc-table thead th { font-size: 0.8rem; vertical-align: bottom; }
+.tc-head { display: block; font-weight: 700; color: var(--blue); }
+.tc-sub { display: block; font-weight: 400; font-size: 0.74rem; color: var(--text-3); margin-top: 2px; }
+.tc-table th[scope="row"] { font-weight: 500; text-align: left; color: var(--text-2); }
+.tc-table td { text-align: right; white-space: nowrap; }
+.tc-up { color: var(--green-text); }
+.tc-down { color: var(--red); }
+.tc-flat { color: var(--text-3); }
+.result-value.tc-up { color: var(--green-text); }
+.result-value.tc-down { color: var(--red); }
+.tc-why-head { font-size: 0.95rem; margin: 20px 0 8px; color: var(--text); }
+.tc-why { margin: 0; padding-left: 20px; }
+.tc-why li { font-size: 0.88rem; color: var(--text-2); line-height: 1.55; margin-bottom: 8px; }
+@media (max-width: 420px) {
+  .tc-table thead th { font-size: 0.72rem; }
+  .tc-why li { font-size: 0.84rem; }
+}

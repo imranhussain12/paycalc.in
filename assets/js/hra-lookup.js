@@ -262,6 +262,64 @@
     mount.hidden = false;
   }
 
+  /* Reusable autocomplete, exported for other calculators. Wires an <input> and a
+     <ul> into a city search; calls onPick(row) when one is chosen. */
+  window.cityAutocomplete = function (input, listEl, onPick) {
+    if (!input || !listEl || !window.HRA_CITIES) return;
+    var rows = window.HRA_CITIES.map(function (r) {
+      var names = [r[0]].concat(r[3] ? r[3].split('|') : []);
+      return { name: r[0], state: r[1], cls: r[2], note: r[4] || '', tpta: r[5] === 1,
+               keys: names.map(norm), display: names.slice(1).join(', ') };
+    });
+    var matches = [], active = -1;
+
+    function render() {
+      if (!matches.length) { listEl.hidden = true; input.setAttribute('aria-expanded', 'false'); return; }
+      listEl.innerHTML = matches.map(function (r, i) {
+        return '<li role="option" aria-selected="' + (i === active) + '"' + (i === active ? ' class="is-active"' : '') +
+          ' data-i="' + i + '"><span class="cl-opt-name">' + r.name + '</span>' +
+          '<span class="cl-opt-state">' + r.state + (r.display ? ' \u00B7 ' + r.display : '') + '</span>' +
+          '<span class="cl-badge cl-' + r.cls + '">' + r.cls + '</span></li>';
+      }).join('');
+      listEl.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+    }
+    function pick(i) {
+      if (i < 0 || i >= matches.length) return;
+      var r = matches[i];
+      input.value = r.name;
+      matches = []; active = -1; render();
+      onPick(r);
+    }
+    input.addEventListener('input', function () {
+      var t = norm(input.value);
+      if (!t) { matches = []; active = -1; render(); onPick(null); return; }
+      var a = [], b = [];
+      rows.forEach(function (r) {
+        var st = false, ins = false;
+        r.keys.forEach(function (k) {
+          if (k.indexOf(t) === 0) st = true; else if (k.indexOf(t) > -1) ins = true;
+        });
+        if (st) a.push(r); else if (ins) b.push(r);
+      });
+      matches = a.concat(b).slice(0, 8);
+      active = matches.length ? 0 : -1;
+      render();
+    });
+    input.addEventListener('keydown', function (e) {
+      if (listEl.hidden) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, matches.length - 1); render(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); render(); }
+      else if (e.key === 'Enter') { e.preventDefault(); pick(active); }
+      else if (e.key === 'Escape') { matches = []; render(); }
+    });
+    listEl.addEventListener('mousedown', function (e) {
+      var li = e.target.closest('li[data-i]');
+      if (li) { e.preventDefault(); pick(parseInt(li.getAttribute('data-i'), 10)); }
+    });
+    input.addEventListener('blur', function () { setTimeout(function () { matches = []; render(); }, 120); });
+  };
+
   function init() { build(); buildPicker(); }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
