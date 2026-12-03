@@ -34,7 +34,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" media="print" onload="this.media='all'"/>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"/></noscript>
-<link rel="stylesheet" href="/assets/css/style.css?v=8"/>
+<link rel="stylesheet" href="/assets/css/style.css?v=9"/>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://paycalc.in/"},{"@type":"ListItem","position":2,"name":"HRA by City","item":"https://paycalc.in/hra/"}]}
 </script>
@@ -83,11 +83,13 @@
     </nav>
     <article class="article-body">
     <h1>HRA City List 2026: X, Y and Z Class Rates</h1>
-    <p class="article-meta"><span class="updated-tag">Updated September 2026</span> 30% / 20% / 10% since 1 January 2024</p>
+    <p class="article-meta"><span class="updated-tag">Updated December 2026</span> 30% / 20% / 10% since 1 January 2024</p>
 
     <p>House Rent Allowance for Central Government employees depends on one thing: the classification of the city you are <strong>posted</strong> to. Not where you live, not what you pay in rent, and not where you own property. Three classes, three rates.</p>
 
-    <div class="callout callout-info"><p><strong>Quick answer:</strong> <strong>X class</strong> (8 metros) pays 30% of basic pay, <strong>Y class</strong> (around 90 cities) pays 20%, and <strong>Z class</strong> — everywhere else — pays 10%. Minimum HRA is ₹5,400, ₹3,600 and ₹1,800 respectively.</p></div>
+    <div class="callout callout-info"><p><strong>Quick answer:</strong> <strong>X class</strong> (8 metros) pays 30% of basic pay, <strong>Y class</strong> (88 named cities) pays 20%, and <strong>Z class</strong> — everywhere else — pays 10%. Minimum HRA is ₹5,400, ₹3,600 and ₹1,800 respectively.</p></div>
+
+    <div class="city-lookup" id="city-lookup" hidden></div>
 
     <p><a class="btn btn-primary" href="/tools/hra-calculator">Calculate your exact HRA →</a></p>
 
@@ -115,39 +117,48 @@
       </tbody>
     </table>
     </div>
+    <p>The order classifies each of these as an <strong>urban agglomeration</strong>, which is why postings in Thane, Navi Mumbai, Kalyan-Dombivli, Mira-Bhayandar and Ulhasnagar draw the Mumbai rate, Howrah draws the Kolkata rate, and Secunderabad draws the Hyderabad rate — none of them is separately named.</p>
+
     <p>These eight are also the "metro" cities for income tax. If you claim the Section 10(13A) exemption under the old regime, the limit is 50% of salary here against 40% everywhere else.</p>
 
     <h2 id="y-class">Y class cities — 20% of basic pay</h2>
-    <p>Around ninety cities are Class Y, covering most state capitals and larger district headquarters. Because every Y city carries the same 20%, the practical question is simply whether your posting is on the list.</p>
+    <p>The annexure names <strong>88 cities</strong> across 22 states and union territories. Every one carries the same 20%, so the only question is whether your posting appears below. Note what is <em>not</em> here: Himachal Pradesh, Goa and the whole of the North-East have no Y city at all, and nor does Gandhinagar, Mohali or Panchkula.</p>
     <div class="table-scroll">
     <table>
       <thead><tr><th>State / UT</th><th>Notified Y class cities</th><th class="num">Count</th></tr></thead>
       <tbody>
-        <tr><td>Andhra Pradesh</td><td>Vijayawada, Visakhapatnam</td><td class="num">2</td></tr>
+        <tr><td>Andhra Pradesh</td><td>Guntur, Nellore, Vijayawada, Visakhapatnam</td><td class="num">4</td></tr>
         <tr><td>Assam</td><td>Guwahati</td><td class="num">1</td></tr>
         <tr><td>Bihar</td><td>Patna</td><td class="num">1</td></tr>
-        <tr><td>Chandigarh UT</td><td>Chandigarh</td><td class="num">1</td></tr>
-        <tr><td>Chhattisgarh</td><td>Raipur</td><td class="num">1</td></tr>
-        <tr><td>Gujarat</td><td>Rajkot, Surat, Vadodara</td><td class="num">3</td></tr>
-        <tr><td>Himachal Pradesh</td><td>Shimla</td><td class="num">1</td></tr>
-        <tr><td>Jammu & Kashmir</td><td>Jammu, Srinagar</td><td class="num">2</td></tr>
-        <tr><td>Jharkhand</td><td>Ranchi</td><td class="num">1</td></tr>
-        <tr><td>Karnataka</td><td>Mysuru</td><td class="num">1</td></tr>
-        <tr><td>Kerala</td><td>Kochi, Thiruvananthapuram</td><td class="num">2</td></tr>
-        <tr><td>Madhya Pradesh</td><td>Bhopal, Gwalior, Indore, Jabalpur</td><td class="num">4</td></tr>
-        <tr><td>Maharashtra</td><td>Chhatrapati Sambhajinagar, Nagpur, Nashik</td><td class="num">3</td></tr>
-        <tr><td>Odisha</td><td>Bhubaneswar</td><td class="num">1</td></tr>
+        <tr><td>Chandigarh</td><td>Chandigarh</td><td class="num">1</td></tr>
+        <tr><td>Chhattisgarh</td><td>Durg-Bhilai Nagar, Raipur</td><td class="num">2</td></tr>
+        <tr><td>Gujarat</td><td>Bhavnagar, Jamnagar, Rajkot, Surat, Vadodara</td><td class="num">5</td></tr>
+        <tr><td>Haryana</td><td>Faridabad, Gurugram</td><td class="num">2</td></tr>
+        <tr><td>Jammu &amp; Kashmir</td><td>Jammu, Srinagar</td><td class="num">2</td></tr>
+        <tr><td>Jharkhand</td><td>Bokaro Steel City, Dhanbad, Jamshedpur, Ranchi</td><td class="num">4</td></tr>
+        <tr><td>Karnataka</td><td>Belagavi, Hubballi-Dharwad, Kalaburagi, Mangaluru, Mysuru</td><td class="num">5</td></tr>
+        <tr><td>Kerala</td><td>Kannur, Kochi, Kollam, Kozhikode, Malappuram, Thiruvananthapuram, Thrissur</td><td class="num">7</td></tr>
+        <tr><td>Madhya Pradesh</td><td>Bhopal, Gwalior, Indore, Jabalpur, Ujjain</td><td class="num">5</td></tr>
+        <tr><td>Maharashtra</td><td>Amravati, Bhiwandi, Chhatrapati Sambhajinagar, Kolhapur, Malegaon, Nagpur, Nanded-Waghala, Nashik, Sangli, Solapur, Vasai-Virar City</td><td class="num">11</td></tr>
+        <tr><td>Odisha</td><td>Bhubaneswar, Cuttack, Rourkela</td><td class="num">3</td></tr>
+        <tr><td>Puducherry</td><td>Puducherry</td><td class="num">1</td></tr>
         <tr><td>Punjab</td><td>Amritsar, Jalandhar, Ludhiana</td><td class="num">3</td></tr>
-        <tr><td>Rajasthan</td><td>Jaipur, Jodhpur</td><td class="num">2</td></tr>
-        <tr><td>Tamil Nadu</td><td>Coimbatore, Madurai</td><td class="num">2</td></tr>
-        <tr><td>Uttar Pradesh</td><td>Agra, Kanpur, Lucknow, Meerut, Prayagraj, Varanasi</td><td class="num">6</td></tr>
+        <tr><td>Rajasthan</td><td>Ajmer, Bikaner, Jaipur, Jodhpur, Kota</td><td class="num">5</td></tr>
+        <tr><td>Tamil Nadu</td><td>Coimbatore, Erode, Madurai, Salem, Tiruchirappalli, Tiruppur</td><td class="num">6</td></tr>
+        <tr><td>Telangana</td><td>Warangal</td><td class="num">1</td></tr>
+        <tr><td>Uttar Pradesh</td><td>Agra, Aligarh, Bareilly, Firozabad, Ghaziabad, Gorakhpur, Jhansi, Kanpur, Lucknow, Meerut, Moradabad, Noida, Prayagraj, Saharanpur, Varanasi</td><td class="num">15</td></tr>
         <tr><td>Uttarakhand</td><td>Dehradun</td><td class="num">1</td></tr>
+        <tr><td>West Bengal</td><td>Asansol, Durgapur, Siliguri</td><td class="num">3</td></tr>
       </tbody>
     </table>
     </div>
+    <p>The annexure classifies the <strong>urban agglomeration</strong> in most cases, not the municipal limits — written "(UA)" in the order. Where it names a municipal corporation or a nagar palika instead, the classification stops at that boundary. The lookup above says which applies to each city.</p>
+    <div class="callout callout-warn"><p><strong>Three entries carry an asterisk.</strong> Faridabad, Gurugram and Ghaziabad — and Noida, listed as a census town — are classified <span class="cite">"only for the purpose of extending HRA on the basis of dependency"</span>. They are not Y cities in their own right: the Y rate reaches them through the Delhi dependency rule, not because the annexure upgraded them.</p></div>
 
     <h2 id="z-class">Z class — everywhere else</h2>
-    <p>Any posting without a notified classification falls into Class Z at 10%, with a floor of ₹1,800 a month. Most district and sub-divisional postings are here, which is why field staff draw materially less than colleagues doing identical work in a state capital.</p>
+    <p>The order closes with one line: <span class="cite">"The remaining cities/towns in various States/UTs which are not covered by classification as 'X' or 'Y', are classified as 'Z' for the purpose of HRA."</span> Z is therefore a default, not a list. If your posting is not in the two tables above, it is Z at 10%, with a floor of ₹1,800 a month.</p>
+
+    <p>That default catches places people assume must rank higher. <strong>Shimla</strong> is a state capital and draws 10%. So do Panaji, Gangtok, Shillong, Imphal, Aizawl, Kohima, Agartala, Itanagar and Port Blair — no state or union territory in the North-East, nor Himachal Pradesh, Goa or Ladakh, has a single X or Y city. <strong>Gandhinagar</strong> is Z while Ahmedabad, 25 km away, is X. <strong>Mohali</strong> and <strong>Panchkula</strong> are Z while Chandigarh, across the road, is Y. Most district and sub-divisional postings are here, which is why field staff draw materially less than colleagues doing identical work in a state capital.</p>
 
     <h2 id="by-level">What each class pays, by pay level</h2>
     <div class="table-scroll">
@@ -170,7 +181,7 @@
     <p>Two cases override the rate entirely. If you are allotted government accommodation you draw no HRA and pay a licence fee instead. Where both spouses are in government service and share allotted quarters, only one entitlement applies.</p>
 
     <h2 id="classification">How classification is decided</h2>
-    <p>Classification follows census population: roughly 50 lakh and above for Class X, 5 to 50 lakh for Class Y, and everything else Class Z. The Ministry of Finance revises the list after each census, and a reclassification takes effect from the date the Department of Expenditure notifies it. Employees do not apply — the change flows through payroll automatically.</p>
+    <p>The current list is the annexure to <strong>O.M. No. 2/5/2014-E.II(B) of 21 July 2015</strong>, issued by the Department of Expenditure, which superseded every earlier classification order and took effect from 1 April 2015. Classification follows census population: roughly 50 lakh and above for Class X, 5 to 50 lakh for Class Y, and everything else Class Z. The 2015 annexure used Census 2011. The Ministry of Finance revises the list after each census, and a reclassification takes effect from the date the Department of Expenditure notifies it. One consequence of its age: the annexure still lists Hyderabad and Warangal under Andhra Pradesh, because it was drafted against a state list that predates the Telangana split. The classification is unaffected — only the heading is out of date. Employees do not apply — the change flows through payroll automatically.</p>
     <p>The current 30/20/10 slab dates from <strong>1 January 2024</strong>. The 7th CPC had set HRA at 24/16/8 in 2016 with automatic restoration as DA rose: to 27/18/9 when DA crossed 25%, and to 30/20/10 when it crossed 50%. With DA now at 63%, this is the top slab.</p>
     <p>Full rules on leave, tour, deputation and the tax treatment are in the <a href="/guides/hra-rules-central-govt">HRA rules guide</a>.</p>
 
@@ -262,6 +273,8 @@
   </div>
 </footer>
 
+<script src="/assets/js/hra-cities.js?v=1" defer></script>
+<script src="/assets/js/hra-lookup.js?v=1" defer></script>
 <script src="/assets/js/main.js?v=2" defer></script>
 <script src="/assets/js/ads.js?v=2" defer></script>
 

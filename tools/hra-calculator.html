@@ -34,7 +34,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=optional"/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=optional" media="print" onload="this.media='all'"/>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=optional"/></noscript>
-<link rel="stylesheet" href="/assets/css/style.css?v=8"/>
+<link rel="stylesheet" href="/assets/css/style.css?v=9"/>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://paycalc.in/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://paycalc.in/#calculators"},{"@type":"ListItem","position":3,"name":"HRA Calculator","item":"https://paycalc.in/tools/hra-calculator"}]}
 </script>
@@ -101,13 +101,14 @@
             <input type="number" id="basicPay" data-calc inputmode="numeric" min="0" step="100" placeholder="e.g. 44,900"/></div>
         </div>
         <div class="field">
+          <div class="field city-picker" id="city-picker" hidden></div>
           <label for="hraCity">City classification</label>
           <select id="hraCity" data-calc>
             <option value="X">X — Metro (30%): Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad</option>
             <option value="Y" selected>Y — Large city (20%)</option>
             <option value="Z">Z — Other city (10%)</option>
           </select>
-          <p class="hint">Unsure of your city's class? See the <a href="/guides/hra-rules-central-govt">HRA rules guide</a>.</p>
+          <p class="hint">Or see the full <a href="/hra/">city classification list</a>.</p>
         </div>
       </section>
       <section class="calc-panel results-panel" aria-label="Calculation results" aria-live="polite">
@@ -142,7 +143,7 @@
     <h2>HRA rates and the DA link</h2>
     <p>The 7th CPC set HRA at 24%, 16% and 8% of basic pay for X, Y and Z cities, with an automatic escalator: rates rose to 30/20/10 when DA crossed 25% (July 2021) and were to reach 30/20/10 when DA crossed 50% (which happened in January 2024 — the restored 30/20/10 rates apply per DoE orders; this calculator uses the widely applied 30/20/10 unless your department has notified the higher slab) <span class="cite">(<a href="https://doe.gov.in/orders-circulars" rel="noopener" target="_blank">DoE orders</a>)</span>. Under the 8th CPC, rates are expected to be rationalised again on the larger revised basic pay.</p>
     <h2 id="hra-detail">Working out which class your city is in</h2>
-    <p>Only eight cities are X class: Delhi and the notified NCR areas, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. Around ninety cities are Y class, including most state capitals — Lucknow, Jaipur, Patna, Bhopal, Chandigarh, Guwahati, Bhubaneswar, Indore, Nagpur, Coimbatore, Kochi, Visakhapatnam, Ranchi, Raipur, Dehradun and Jammu among them. Everything else is Z class.</p>
+    <p>Only eight cities are X class: Delhi and the notified NCR areas, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. Exactly 88 cities are named Y class in the annexure to the classification order, including most state capitals — Lucknow, Jaipur, Patna, Bhopal, Chandigarh, Guwahati, Bhubaneswar, Indore, Nagpur, Coimbatore, Kochi, Visakhapatnam, Ranchi, Raipur, Dehradun and Jammu among them. Everything else is Z class.</p>
     <p>Entitlement follows your <strong>place of posting</strong>, not where your family lives. An officer posted to a district town draws Z class HRA even if the family remains in Delhi. Classification is revised after each census, so a city can move up a class and employees there start drawing the higher rate from the notified date.</p>
 
     <h2 id="hra-floors">Minimum HRA and government quarters</h2>
@@ -228,6 +229,8 @@
   </div>
 </footer>
 
+<script src="/assets/js/hra-cities.js?v=1" defer></script>
+<script src="/assets/js/hra-lookup.js?v=1" defer></script>
 <script src="/assets/js/main.js?v=2" defer></script>
 <script src="/assets/js/ads.js?v=3" defer></script>
 <script src="/assets/js/calculators/hra.js?v=2" defer></script>

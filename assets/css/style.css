@@ -659,3 +659,73 @@ figure.chart figcaption {
   margin-top: 12px; font-size: 0.85rem; color: var(--text-3);
   border-top: 1px solid var(--border); padding-top: 10px;
 }
+
+/* ---- City → HRA class lookup (/hra/, /tools/hra-calculator) ---- */
+.city-lookup {
+  background: var(--blue-light); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 22px; margin: 0 0 32px;
+}
+.cl-label { display: block; font-weight: 700; font-size: 1.12rem; color: var(--blue); }
+.cl-sub { font-size: 0.86rem; color: var(--text-2); margin: 4px 0 14px; }
+.cl-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.cl-input-wrap { position: relative; flex: 1 1 260px; min-width: 0; }
+.cl-basic { flex: 0 1 170px; min-width: 150px; }
+.cl-basic label { display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 6px; color: var(--text-2); }
+.city-lookup input {
+  width: 100%; padding: 12px 14px; font-size: 1rem; font-family: var(--font-sans);
+  color: var(--text); background: var(--bg); border: 1px solid var(--border-dark);
+  border-radius: var(--radius); box-sizing: border-box;
+}
+.city-lookup input:focus { outline: 2px solid var(--blue-mid); outline-offset: 1px; border-color: var(--blue-mid); }
+.cl-prefix { position: relative; }
+.cl-prefix span {
+  position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+  font-family: var(--font-mono); color: var(--text-3); pointer-events: none;
+}
+.cl-prefix input { padding-left: 32px !important; font-family: var(--font-mono); }
+.cl-list {
+  position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; right: 0;
+  margin: 0; padding: 4px; list-style: none; max-height: 290px; overflow-y: auto;
+  background: var(--bg); border: 1px solid var(--border-dark);
+  border-radius: var(--radius); box-shadow: var(--shadow-lg);
+}
+.cl-list li {
+  display: flex; align-items: center; gap: 8px; padding: 9px 10px;
+  border-radius: 6px; cursor: pointer;
+}
+.cl-list li.is-active { background: var(--blue-light); }
+.cl-opt-name { font-weight: 600; font-size: 0.95rem; }
+.cl-opt-state { flex: 1; font-size: 0.8rem; color: var(--text-3); }
+.cl-badge {
+  flex: none; font-family: var(--font-mono); font-weight: 600; font-size: 0.78rem;
+  padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+}
+.cl-X { background: #FEF3C7; color: #92400E; }
+.cl-Y { background: var(--blue-light); color: var(--blue); }
+.cl-Z { background: var(--bg-soft); color: var(--text-2); }
+.cl-result:empty { display: none; }
+.cl-card {
+  margin-top: 16px; background: var(--bg); border: 1px solid var(--border);
+  border-left: 4px solid var(--blue-mid); border-radius: var(--radius); padding: 16px 18px;
+}
+.cl-card-X { border-left-color: var(--saffron); }
+.cl-card-Z { border-left-color: var(--border-dark); }
+.cl-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+.cl-city { font-size: 1.22rem; font-weight: 700; margin: 0; color: var(--blue); }
+.cl-state { font-size: 0.84rem; color: var(--text-3); margin: 2px 0 0; }
+.cl-class { text-align: right; }
+.cl-rate { display: block; font-size: 0.84rem; color: var(--text-2); margin-top: 4px; }
+.cl-figures {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--border);
+}
+.cl-fig-label { display: block; font-size: 0.76rem; color: var(--text-3); margin-bottom: 2px; }
+.cl-fig { font-size: 1.08rem; font-weight: 600; color: var(--text); }
+.cl-nobasic, .cl-note, .cl-src { font-size: 0.83rem; color: var(--text-2); margin: 10px 0 0; line-height: 1.5; }
+.cl-src { color: var(--text-3); font-size: 0.78rem; }
+@media (max-width: 520px) {
+  .city-lookup { padding: 16px; }
+  .cl-basic { flex: 1 1 100%; }
+  .cl-figures { grid-template-columns: 1fr; gap: 8px; }
+  .cl-class { text-align: left; }
+}
