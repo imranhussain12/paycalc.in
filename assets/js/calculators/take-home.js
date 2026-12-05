@@ -5,10 +5,12 @@
 
   var HRA_RATES = { X: 0.30, Y: 0.20, Z: 0.10, NONE: 0 };
   /* Transport Allowance (TPTA): higher rate for Level 9+, TPTA cities get higher slab */
-  function transportAllowance(levelBand, tptaCity) {
+  function transportAllowance(levelBand, tptaCity, basic) {
     if (levelBand === 'L9plus') return tptaCity ? 7200 : 3600;
     if (levelBand === 'L3to8') return tptaCity ? 3600 : 1800;
-    return tptaCity ? 1350 : 900; /* Levels 1–2 */
+    /* Levels 1–2: DoE OM 21/5/2017-E.II(B) of 2 Aug 2017 gives the Level 3–8 rate once pay reaches ₹24,200 */
+    if (basic >= 24200) return tptaCity ? 3600 : 1800;
+    return tptaCity ? 1350 : 900;
   }
 
   /* New-regime tax FY 2026-27 (same engine as income-tax.js, simplified) */
@@ -52,7 +54,7 @@
 
     var da = basic * daRate;
     var hra = basic * (HRA_RATES[city] || 0);
-    var tpta = transportAllowance(levelBand, tptaCity);
+    var tpta = transportAllowance(levelBand, tptaCity, basic);
     var tptaDA = tpta * daRate; /* DA is also paid on transport allowance */
     var gross = basic + da + hra + tpta + tptaDA + otherAllow;
 
